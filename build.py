@@ -36,3 +36,4 @@ open(_p,'w').write(_h)
 import shutil
 if os.path.isdir('app/www'):shutil.copy(_p,'app/www/index.html')
 print('built',_p)
+shutil.copy(_p,'index.html')  # GitHub Pages opens this at the site root

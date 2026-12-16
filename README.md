@@ -27,7 +27,8 @@ Filipino biochemistry students. It runs from a single HTML file or as an Android
 
 ## Use it
 
-- **Computer or phone browser:** download [`dist/SimKimika.html`](dist/SimKimika.html) and open it. It works offline.
+- **Play online:** https://xycreatives26.github.io/simkimika-biochem-lab/
+- **Offline in a browser:** download [`dist/SimKimika.html`](dist/SimKimika.html) and open it. It works offline.
 - **Android app:** see [`app/README.md`](app/README.md) for how to build the APK with Capacitor and Android Studio.
 
 ## Project layout
