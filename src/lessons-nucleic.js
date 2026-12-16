@@ -1,0 +1,76 @@
+/* ===== Lessons for World 5: Nucleic acids ===== */
+const NUC='#e5e9f5',DRB='#d7f3ee',PUR='#fde2ec',PYR='#efe7fb',PHO='#fff3c4';
+Object.assign(LESSONS,{
+dpa:{title:'How the diphenylamine test works',cl:['Deoxyribose','Aldehyde formed','Color'],
+ legend:[[DRB,'2-deoxyribose'],[PUR,'purine base'],[ACID,'acid'],['#fde7c8','ω-hydroxylevulinaldehyde'],['#3556b0','blue complex']],
+ learn:[['What is special about DNA\'s sugar',2],['How hot acid converts it',3],['Where the blue comes from',4],['Why RNA stays colorless',5]],
+ actors:{d:['DNA','mol',NUC],s:['2-deoxyribose','ring',DRB],p:['Purine','ring',PUR],a:['H₂SO₄','mol',ACID],h:['HO-levulinaldehyde','mol','#fde7c8'],p1:['diphenylamine','mol','#f3f3ee'],p2:['diphenylamine','mol','#f3f3ee'],r:['Ribose','ring','#dce6fb']},
+ steps:[
+ {tag:'SETUP',t:'DNA in hot acid',view:'tube',tube:{fill:'#f3f3ee',heat:true},c:['present','0','colorless'],call:[[340,250,'DNA + diphenylamine reagent',212,320]],
+  b:["DNA is mixed with <b>diphenylamine</b> dissolved in glacial acetic acid and concentrated H₂SO₄, then heated in a boiling water bath for about 10 minutes."]},
+ {tag:'CONCEPT',t:'A sugar missing one oxygen',view:'mol',c:['1','0','colorless'],a:{d:[740,170],s:[620,320,{hl:true}],p:[780,320]},call:[[620,460,'no –OH at carbon 2',620,362]],
+  b:["The sugar in DNA is <b>2-deoxyribose</b>: it lacks the –OH group on carbon 2 (\"deoxy\" means one oxygen removed).","In DNA it's bonded to the bases; the bond to the <b>purines</b> breaks easily in acid."]},
+ {tag:'REACTION',t:'Acid converts the sugar',view:'both',tube:{fill:'#8fa2d6',heat:true},c:['0','1','turning blue'],eq:'2-Deoxyribose —(H⁺, heat)→ ω-hydroxylevulinaldehyde',
+  a:{s:[620,320,{l:'aldehyde',c:'#fde7c8',hl:true}],p:[840,440],a:[840,200]},arrows:[[800,215,660,295],[660,340,800,425]],
+  b:["Hot acid cuts the deoxyribose free from the purine and rearranges it into <b>ω-hydroxylevulinaldehyde</b>."]},
+ {tag:'RESULT',t:'Blue color',view:'both',tube:{fill:'#3556b0',heat:false},c:['0','0','blue ✓'],eq:'ω-hydroxylevulinaldehyde + diphenylamine → blue complex',
+  a:{s:[700,320,{l:'Blue',c:'#3556b0',tc:'#fff'}],p1:[520,240],p2:[520,400]},arrows:[[600,250,655,300],[600,390,655,340]],
+  b:["The aldehyde condenses with diphenylamine to form a <b>blue complex</b>. Blue means <b>DNA</b>.","The depth of the blue is even used to measure how much DNA is present."]},
+ {tag:'INSIGHT',t:'RNA stays colorless',view:'mol',c:['0','0','no blue'],a:{r:[620,320],a:[840,250]},x:[[740,320]],call:[[620,460,'ribose has an –OH at C2',620,362]],
+  b:["RNA's sugar is <b>ribose</b>, which still has its 2′-OH. In acid it forms furfural, not the aldehyde diphenylamine needs, so <b>no blue color</b> forms.","That's why this test <b>tells DNA from RNA</b>. The orcinol (Bial's) test is the RNA counterpart."]}
+ ]},
+molyb:{title:'How the ammonium molybdate test works',cl:['Phosphate bound','PO₄³⁻ free','Precipitate'],
+ legend:[[PHO,'phosphate'],[DRB,'sugar'],[ACID,'conc. HNO₃'],['#e7eefc','molybdate'],['#f2cf1d','phosphomolybdate']],
+ learn:[['Where phosphate sits in DNA and RNA',2],['How nitric acid frees it',3],['The yellow precipitate',4],['What this test can\'t tell apart',5]],
+ actors:{s1:['sugar','ring',DRB],s2:['sugar','ring',DRB],s3:['sugar','ring',DRB],p1:['PO₄','mol',PHO],p2:['PO₄','mol',PHO],a:['HNO₃','mol',ACID],m1:['MoO₄²⁻ ×12','mol','#e7eefc'],n:['NH₄⁺','mol','#fff'],g:['Guanine','ring',PUR]},
+ steps:[
+ {tag:'SETUP',t:'Nitric acid and molybdate',view:'tube',tube:{fill:'#f5f3e4',heat:true},c:['2','0','none'],call:[[340,250,'sample + HNO₃ + molybdate',212,320]],
+  b:["The sample is warmed with <b>concentrated nitric acid</b> and <b>ammonium molybdate</b>."]},
+ {tag:'CONCEPT',t:'The sugar–phosphate backbone',view:'mol',c:['2','0','none'],a:{s1:[520,300],p1:[620,300,{hl:true}],s2:[720,300],p2:[820,300,{hl:true}],s3:[920,300]},
+  b:["DNA and RNA are long chains of <b>sugar–phosphate–sugar–phosphate</b>. Every nucleotide carries one <b>phosphate group</b>."]},
+ {tag:'REACTION',t:'Acid releases phosphate',view:'both',tube:{fill:'#f5f3e4',heat:true},c:['0','2','none'],eq:'Nucleic acid —(conc. HNO₃, heat)→ PO₄³⁻ released',
+  a:{s1:[520,240],s2:[720,240],s3:[920,240],p1:[620,430,{l:'PO₄³⁻',hl:true}],p2:[820,430,{l:'PO₄³⁻',hl:true}],a:[720,140]},arrows:[[620,280,620,405],[820,280,820,405]],
+  b:["Hot nitric acid <b>hydrolyzes</b> the backbone, freeing the phosphate as <b>PO₄³⁻ ions</b>."]},
+ {tag:'RESULT',t:'Canary yellow',view:'both',tube:{fill:'#f3e7a6',ppt:'#f2cf1d',heat:false},c:['0','0','yellow ✓'],eq:'PO₄³⁻ + 12 MoO₄²⁻ + 3 NH₄⁺ + 24 H⁺ → (NH₄)₃[PMo₁₂O₄₀]↓ + 12 H₂O',
+  a:{p1:[700,330,{l:'(NH₄)₃PMo₁₂O₄₀',c:'#f2cf1d'}],m1:[540,220],n:[540,430]},arrows:[[600,235,650,305],[580,420,650,355]],
+  b:["Each phosphate gathers <b>twelve molybdate</b> units and ammonium ions into <b>ammonium phosphomolybdate</b>, a <b>canary-yellow precipitate</b>."]},
+ {tag:'INSIGHT',t:'Phosphate, not DNA vs RNA',view:'mol',c:['0','0','–'],a:{g:[620,320],m1:[860,320]},x:[[740,320]],
+  b:["DNA and RNA <b>both</b> have phosphate, so this test can't tell them apart. Even free sodium phosphate is positive.","A free base like guanine has <b>no phosphate</b>, so no yellow precipitate forms."]}
+ ]},
+ag:{title:'How the ammoniacal silver nitrate test works',cl:['Purines','Ag⁺ bound','Precipitate'],
+ legend:[[PUR,'purine (A, G)'],[PYR,'pyrimidine (C, T, U)'],[GRY,'Ag⁺'],['#e7eefc','[Ag(NH₃)₂]⁺']],
+ learn:[['Purines vs pyrimidines',2],['What ammonia does to silver',3],['The white precipitate',4],['Why phosphate stays clear',5]],
+ actors:{a1:['A','ring',PUR],a2:['A','ring',PUR],g1:['G','ring',PUR],g2:['G','ring',PUR],c:['C','ring',PYR],t:['T / U','ring',PYR],ag1:['Ag⁺','ion',GRY],ag2:['Ag⁺','ion',GRY],cx:['[Ag(NH₃)₂]⁺','mol','#e7eefc'],ph:['PO₄³⁻','mol',PHO]},
+ steps:[
+ {tag:'SETUP',t:'Hydrolysate + ammonia + silver',view:'tube',tube:{fill:'#f1f5f8'},c:['present','0','clear'],call:[[340,250,'hydrolyzed sample + NH₃ + AgNO₃',212,320]],
+  b:["The nucleic acid is first <b>hydrolyzed with acid</b> to free its bases. It's made <b>alkaline with ammonia</b>, then <b>silver nitrate</b> is added."]},
+ {tag:'CONCEPT',t:'Two kinds of bases',view:'mol',c:['2','0','clear'],a:{a1:[520,280,{hl:true}],a2:[575,248,{hl:true}],g1:[700,280,{hl:true}],g2:[755,248,{hl:true}],c:[900,240],t:[900,400]},call:[[640,420,'purines: double ring',640,320],[900,500,'pyrimidines: single ring',900,438]],
+  b:["<b>Purines</b> (adenine, guanine) have two fused rings. <b>Pyrimidines</b> (cytosine, thymine, uracil) have one. Both DNA and RNA contain A and G."]},
+ {tag:'REACTION',t:'Silver binds the purines',view:'both',tube:{fill:'#eef0ee',cloud:true},c:['0','2','cloudy'],eq:'Purine (A, G) + Ag⁺ → silver–purine salt↓ (white)',
+  a:{a1:[560,300,{c:'#f4f4f4'}],a2:[615,268,{c:'#f4f4f4'}],ag1:[560,420],g1:[760,300,{c:'#f4f4f4'}],g2:[815,268,{c:'#f4f4f4'}],ag2:[760,420],c:[950,250],cx:[950,450]},arrows:[[560,395,560,345],[760,395,760,345]],
+  b:["Ammonia keeps most silver dissolved as <b>[Ag(NH₃)₂]⁺</b>, but the ring nitrogens of <b>purines</b> bind silver tightly and form <b>insoluble silver–purine salts</b>."]},
+ {tag:'RESULT',t:'White flocculent precipitate',view:'tube',tube:{fill:'#eef0ee',cloud:true,ppt:'#ffffff',specks:'#cfd5dd'},c:['0','2','white ppt ✓'],call:[[340,450,'white, fluffy precipitate',214,490]],
+  b:["A <b>white, flocculent</b> (fluffy, cotton-like) precipitate shows <b>purine bases</b>: positive for both DNA and RNA."]},
+ {tag:'INSIGHT',t:'What stays dissolved',view:'mol',c:['0','0','clear'],a:{ph:[600,300],cx:[820,300]},x:[[710,300]],
+  b:["In ammonia, phosphate can't form silver phosphate because the silver is tied up as [Ag(NH₃)₂]⁺, so phosphate stays <b>clear</b>. Pyrimidines don't precipitate either.","Safety: <b>never store ammoniacal silver solutions</b>. On standing they can form explosive silver compounds, so discard them right away."]}
+ ]},
+murexide:{title:'How the murexide test works',cl:['Purine rings','Oxidized','Color'],
+ legend:[[PUR,'purine'],[ACID,'conc. HNO₃'],['#e9a54a','oxidized residue'],['#e7eefc','ammonia'],['#9b2d6f','murexide']],
+ learn:[['Which molecules react',2],['What evaporating with nitric acid does',3],['Where the purple comes from',4],['Why sugars and phosphate are negative',5]],
+ actors:{p1:['Guanine','ring',PUR],p2:['ring','ring',PUR],a:['HNO₃','mol',ACID],o:['purpuric acid','mol','#e9a54a'],n:['NH₃','mol','#e7eefc'],r:['Ribose','ring','#dce6fb'],ph:['PO₄³⁻','mol',PHO]},
+ steps:[
+ {tag:'SETUP',t:'Evaporate with nitric acid',view:'tube',tube:{fill:'#f3ead0',level:.15,heat:true},c:['present','0','–'],call:[[340,250,'sample + conc. HNO₃, evaporate',212,440]],
+  b:["A few drops of sample are mixed with <b>concentrated nitric acid</b> and <b>evaporated to dryness</b> on a water bath, inside a fume hood."]},
+ {tag:'CONCEPT',t:'A purine ring',view:'mol',c:['1','0','–'],a:{p1:[600,320,{hl:true}],p2:[657,287,{hl:true}],a:[860,240]},call:[[620,460,'purine: two fused rings',620,362]],
+  b:["The test targets the <b>purine</b> ring system found in guanine and adenine, and in uric acid and caffeine too."]},
+ {tag:'REACTION',t:'Oxidized to a colored residue',view:'both',tube:{fill:'#e9a54a',heat:true},c:['0','1','yellow-red'],eq:'Purine —(conc. HNO₃, evaporate)→ yellow-red residue (alloxan, purpuric acid)',
+  a:{o:[640,320,{hl:true}],a:[860,240]},arrows:[[830,255,700,305]],
+  b:["Hot nitric acid <b>oxidizes</b> the purine ring, breaking it into products such as alloxan and <b>purpuric acid</b>, which leave a <b>yellow-red residue</b>."]},
+ {tag:'RESULT',t:'Ammonia turns it purple-red',view:'both',tube:{fill:'#9b2d6f',heat:false},c:['0','1','purple-red ✓'],eq:'Purpuric acid + NH₃ → ammonium purpurate (murexide)',
+  a:{o:[680,320,{l:'Murexide',c:'#9b2d6f',tc:'#fff'}],n:[500,320]},arrows:[[550,320,610,320]],
+  b:["A drop of ammonia on the cooled residue forms <b>ammonium purpurate</b>, known as <b>murexide</b>, a <b>purple-red</b> dye. Positive for DNA, RNA and free purines.","Doctors once used this test to identify <b>uric acid</b> in kidney stones and gout crystals."]},
+ {tag:'INSIGHT',t:'No purine, no purple',view:'mol',c:['0','0','no purple'],a:{r:[560,320],ph:[800,320]},x:[[560,250],[800,260]],
+  b:["Ribose and phosphate have <b>no purine ring</b> to oxidize, so no purple color forms: <b>negative</b>."]}
+ ]}
+});
+['dpa','molyb','ag','murexide'].forEach(id=>{LEARN[id]={name:LESSONS[id].title};});

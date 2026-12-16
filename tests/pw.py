@@ -1,0 +1,16 @@
+import os;os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shots'),exist_ok=True)
+from playwright.sync_api import sync_playwright
+URL=__import__('pathlib').Path(__file__).resolve().parents[1].joinpath('dist','SimKimika.html').as_uri()
+with sync_playwright() as p:
+  b=p.chromium.launch();pg=b.new_page(viewport={'width':1280,'height':800})
+  errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(URL);pg.wait_for_timeout(300)
+  print('title:',pg.title())
+  pg.click('#teach');pg.fill('#tpw','wrongpass');pg.click('#tunlock');pg.wait_for_timeout(200)
+  print('after wrong:',pg.evaluate('P.unlockAll'),pg.inner_text('#tmsg'))
+  pg.fill('#tpw','xycreatives');pg.press('#tpw','Enter');pg.wait_for_timeout(300)
+  print('after right:',pg.evaluate('P.unlockAll'))
+  pg.screenshot(path=str(__import__('pathlib').Path(__file__).resolve().parent/'shots')+'/landing_unlocked.png')
+  print('password in page source:', 'xycreatives' in pg.content())
+  pg.click('#relock');pg.wait_for_timeout(200);print('relocked:',pg.evaluate('P.unlockAll'))
+  print('ERRORS',errs)

@@ -1,0 +1,20 @@
+import os;os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shots'),exist_ok=True)
+from playwright.sync_api import sync_playwright
+URL=__import__('pathlib').Path(__file__).resolve().parents[1].joinpath('dist','SimKimika.html').as_uri()
+with sync_playwright() as p:
+  b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);pg=b.new_page(viewport={'width':1280,'height':800});errs=[]
+  pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
+  pg.goto(URL);pg.wait_for_timeout(300)
+  print('before any click:',pg.evaluate('Sound.dbg()'))
+  pg.click('#start',force=True);pg.wait_for_timeout(600)
+  print('on map:',pg.evaluate('Sound.dbg()'))
+  pg.click('[data-nav="play/skill:safety"]');pg.wait_for_timeout(400)
+  a=pg.evaluate('Sound.dbg()');pg.click('.ppe button[data-i="0"]');pg.wait_for_timeout(100);b2=pg.evaluate('Sound.dbg()')
+  print('in skill:',a['theme'],'| fx played on PPE click:',b2['fx']-a['fx'])
+  pg.click('.sndctl [data-snd="music"]');pg.wait_for_timeout(200);print('music off ->',pg.evaluate('Sound.dbg().theme'),'saved:',pg.evaluate("localStorage.getItem('simkimika.sound')"))
+  pg.click('.sndctl [data-snd="music"]');pg.wait_for_timeout(200);print('music on ->',pg.evaluate('Sound.dbg().theme'))
+  pg.screenshot(path=str(__import__('pathlib').Path(__file__).resolve().parent/'shots')+'/sound_top.png',clip={'x':0,'y':0,'width':1280,'height':80})
+  pg.goto(URL+'#/about/credits');pg.reload();pg.wait_for_timeout(400);pg.screenshot(path=str(__import__('pathlib').Path(__file__).resolve().parent/'shots')+'/about_contact.png')
+  print('contact shown:', 'xycreatives@gmail.com' in pg.inner_text('#sec-credits'), '| mailto links:',pg.evaluate("document.querySelectorAll('a[href=\"mailto:xycreatives@gmail.com\"]').length"))
+  pg.goto(URL);pg.reload();pg.wait_for_timeout(300);pg.screenshot(path=str(__import__('pathlib').Path(__file__).resolve().parent/'shots')+'/sound_landing.png',clip={'x':900,'y':0,'width':380,'height':120})
+  print('ERRORS',errs)
