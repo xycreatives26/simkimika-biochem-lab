@@ -33,10 +33,10 @@ const ABOUT_SECTIONS=[
    <li>Friedman, M. (2004). Applications of the ninhydrin reaction for analysis of amino acids, peptides, and proteins to agricultural and biomedical sciences. <i>Journal of Agricultural and Food Chemistry, 52</i>(3), 385–406.</li>
   </ol>`},
  {id:'privacy',t:'Privacy policy',h:`
-  <p class="muted">Effective December 13, 2026</p>
+  <p class="muted">Effective December 16, 2026</p>
   <p><b>SimKimika does not collect, send or sell any personal information.</b></p>
   <ul>
-   <li><b>No accounts and no internet needed.</b> The app runs entirely on your device. It makes no network connections and has no ads, analytics or tracking.</li>
+   <li><b>No accounts, ads, analytics or tracking.</b> The app runs on your device. Its own files are downloaded from its website (GitHub Pages) the first time it opens and when an update is available; after that it works offline. No personal information is ever sent.</li>
    <li><b>What stays on your device:</b> the name you type for lab reports, your stars and progress, and your settings. They are saved in the app's local storage on this device only and are never uploaded.</li>
    <li><b>Teacher password:</b> it is checked on the device. The password itself is not stored in the app.</li>
    <li><b>Printed reports</b> are created on your device and go only where you choose to print or save them.</li>

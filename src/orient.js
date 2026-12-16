@@ -6,8 +6,8 @@ const Orient=(()=>{
   async function lock(){
     if(!touch||native)return;
     try{
-      const de=document.documentElement;
-      if(!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});
+      const de=document.documentElement,installed=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches;
+      if(!installed&&!document.fullscreenElement&&de.requestFullscreen)await de.requestFullscreen({navigationUI:'hide'});
       if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape');
     }catch(e){}
   }
@@ -23,3 +23,8 @@ const Orient=(()=>{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
   return{lock,touch};
 })();
+
+/* Offline support when served from the web (GitHub Pages / installed app) */
+if('serviceWorker' in navigator&&window.isSecureContext&&location.protocol!=='file:'){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}

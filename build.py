@@ -11,6 +11,7 @@ html=f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1e2740">
 <title>SimKimika: BioChem Virtual Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
 /*ICONLINKS*/
 <!-- Space Grotesk font: SIL Open Font License 1.1 -->
 <style>{css}</style></head>
